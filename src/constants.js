@@ -3,3 +3,14 @@ export const STATUSES = {
   reading: 'Čítam',
   finished: 'Prečítané'
 }
+
+export const CATEGORIES = [
+  'Román',
+  'Fantasy',
+  'Sci-fi',
+  'Detektívka',
+  'Klasika',
+  'Odborná literatúra',
+  'Poézia',
+  'Iné'
+]

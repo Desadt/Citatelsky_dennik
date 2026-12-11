@@ -13,6 +13,7 @@ const store = useBooksStore()
     <FilterBar
       v-model:search="store.filters.search"
       v-model:status="store.filters.status"
+      v-model:category="store.filters.category"
     />
 
     <div class="row row-cols-1 row-cols-md-3 g-3">

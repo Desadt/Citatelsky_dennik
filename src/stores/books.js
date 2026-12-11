@@ -19,7 +19,7 @@ function loadBooks() {
 
 export const useBooksStore = defineStore('books', () => {
   const books = ref(loadBooks())
-  const filters = ref({ search: '', status: 'all' })
+  const filters = ref({ search: '', status: 'all', category: 'all' })
 
   watch(
     books,
@@ -46,9 +46,8 @@ export const useBooksStore = defineStore('books', () => {
 
   const filteredBooks = computed(() => {
     const term = filters.value.search.trim().toLowerCase()
-    return books.value.filter(
-      (b) =>
-        (filters.value.status === 'all' || b.status === filters.value.status) &&
+    return books.value.filter( (b) =>
+        (filters.value.status === 'all' || b.status === filters.value.status) && (filters.value.category === 'all' || b.category === filters.value.category) &&
         b.title.toLowerCase().includes(term)
     )
   })

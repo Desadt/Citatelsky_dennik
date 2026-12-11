@@ -4,7 +4,7 @@ import { useRouter } from 'vue-router'
 import { useBooksStore } from '@/stores/books'
 import StarRating from '@/components/StarRating.vue'
 import ProgressBar from '@/components/ProgressBar.vue'
-import { STATUSES } from '@/constants'
+import { STATUSES, CATEGORIES } from '@/constants'
 import BookCover from '@/components/BookCover.vue'
 
 const props = defineProps({
@@ -97,7 +97,9 @@ function cancelEditDetails() {
       </div>
       <div class="mb-2">
         <label class="form-label">Kategória</label>
-        <input v-model="detailsForm.category" type="text" class="form-control" />
+        <select v-model="detailsForm.category" class="form-select">
+          <option v-for="cat in CATEGORIES" :key="cat" :value="cat">{{ cat }}</option>
+        </select>
       </div>
       <div v-if="detailsError" class="alert alert-danger py-2">{{ detailsError }}</div>
         <button type="submit" class="btn btn-primary btn-sm me-2">Uložiť</button>
