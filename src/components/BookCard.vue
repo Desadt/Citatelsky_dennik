@@ -17,7 +17,7 @@ const badgeClass = {
 
 <template>
   <div class="card h-100 shadow-sm">
-    <BookCover :src="book.cover" :title="book.title" size="card" />
+    <BookCover :title="book.title" size="card" />
     <div class="card-body">
       <h5 class="card-title">
         <RouterLink :to="{ name: 'book', params: { id: book.id } }" class="stretched-link text-decoration-none">

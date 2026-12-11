@@ -10,7 +10,11 @@
     </div>
     <div class="mb-3">
       <label class="form-label">Počet strán</label>
-      <input v-model.number="form.pages" type="number" min="0" class="form-control" />
+      <input v-model.number="form.pages" type="number" min="1" class="form-control" />
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Kategória</label>
+      <input v-model="form.category" type="text" class="form-control" placeholder="napr. Román, Odborná literatúra" />
     </div>
     <div class="mb-3">
       <label class="form-label">Stav</label>
@@ -22,12 +26,7 @@
       <label class="form-label">Poznámka</label>
       <textarea v-model="form.note" rows="3" class="form-control"></textarea>
     </div>
-    <div class="mb-3">
-        <label class="form-label">(Volitelné)URL obrázka obalu (Obrázok nájdite ideálne na 
-            <a href="https://openlibrary.org/" class="link-primary link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover">Open Library</a>)
-        </label>
-        <input v-model="form.cover" type="url" class="form-control" placeholder="https://..." />
-    </div>
+
     <div v-if="error" class="alert alert-danger py-2">{{ error }}</div>
     <button type="submit" class="btn btn-primary">Uložiť knihu</button>
   </form>
@@ -42,7 +41,8 @@ const emit = defineEmits(['save'])
 const form = reactive({
   title: '',
   author: '',
-  pages: 0,
+  pages: 1,
+  category: '',
   status: 'to-read',
   note: ''
 })
@@ -53,11 +53,16 @@ function submit() {
     error.value = 'Názov knihy je povinný.'
     return
   }
+  if (Number(form.pages) < 1) {
+    error.value = 'Počet strán musí byť aspoň 1.'
+    return
+  }
   error.value = ''
   emit('save', {
     ...form,
     title: form.title.trim(),
-    pages: Number(form.pages) || 0
+    category: form.category.trim(),
+    pages: Number(form.pages)
   })
 }
 </script>

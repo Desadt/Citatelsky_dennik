@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useBooksStore } from '@/stores/books'
 import StarRating from '@/components/StarRating.vue'
@@ -38,17 +38,71 @@ function remove() {
     router.push({ name: 'books' })
   }
 }
+const isEditingDetails = ref(false)
+const detailsForm = reactive({ title: '', pages: 1, category: '' })
+const detailsError = ref('')
+
+function startEditDetails() {
+  detailsForm.title = book.value.title
+  detailsForm.pages = book.value.pages
+  detailsForm.category = book.value.category
+  detailsError.value = ''
+  isEditingDetails.value = true
+}
+
+function saveDetails() {
+  if (!detailsForm.title.trim()) {
+    detailsError.value = 'Názov knihy je povinný.'
+    return
+  }
+  if (Number(detailsForm.pages) < 1) {
+    detailsError.value = 'Počet strán musí byť aspoň 1.'
+    return
+  }
+  store.updateDetails(props.id, { ...detailsForm })
+  isEditingDetails.value = false
+}
+
+function cancelEditDetails() {
+  isEditingDetails.value = false
+}
 </script>
 
 <template>
   <section v-if="book" class="card card-body shadow-sm">
     <div class="row g-4 align-items-center">
     <div class="col-md-4">
-            <BookCover :src="book.cover" :title="book.title" size="detail" />
+            <BookCover :title="book.title" size="detail" />
     </div>
     <div class="col-md-8">
-    <h1 class="h2">{{ book.title }}</h1>
-    <p class="text-muted">{{ book.author }} · {{ book.pages }} strán</p>
+    <div v-if="!isEditingDetails" class="mb-3">
+      <div class="d-flex justify-content-between align-items-start">
+        <div>
+          <h1 class="h2 mb-1">{{ book.title }}</h1>
+          <p class="text-muted mb-1">{{ book.author }} · {{ book.pages }} strán</p>
+          <span class="badge text-bg-secondary">{{ book.category || 'Bez kategórie' }}</span>
+        </div>
+        <button type="button" class="btn btn-sm btn-outline-secondary" @click="startEditDetails">Upraviť údaje</button>
+      </div>
+    </div>
+
+    <form v-else class="mb-3" @submit.prevent="saveDetails">
+      <div class="mb-2">
+        <label class="form-label">Názov</label>
+          <input v-model="detailsForm.title" type="text" class="form-control" />
+      </div>
+       <div class="mb-2">
+        <label class="form-label">Počet strán</label>
+        <input v-model.number="detailsForm.pages" type="number" min="1" class="form-control w-auto" />
+      </div>
+      <div class="mb-2">
+        <label class="form-label">Kategória</label>
+        <input v-model="detailsForm.category" type="text" class="form-control" />
+      </div>
+      <div v-if="detailsError" class="alert alert-danger py-2">{{ detailsError }}</div>
+        <button type="submit" class="btn btn-primary btn-sm me-2">Uložiť</button>
+        <button type="button" class="btn btn-outline-secondary btn-sm" @click="cancelEditDetails">Zrušiť</button>
+    </form>
 
     <div class="mb-3">
       <label class="form-label">Stav</label>

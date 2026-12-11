@@ -6,8 +6,7 @@
     "pages": 96,
     "status": "finished",
     "rating": 5,
-    "note": "Klasika, ktorú stojí za to čítať opakovane.",
-    "cover": "https://ia600100.us.archive.org/view_archive.php?archive=/5/items/l_covers_0012/l_covers_0012_37.zip&file=0012374044-L.jpg"
+    "note": "Klasika, ktorú stojí za to čítať opakovane."
   },
   {
     "id": "2",
@@ -16,8 +15,7 @@
     "pages": 328,
     "status": "reading",
     "rating": 0,
-    "note": "",
-    "cover": "https://ia800100.us.archive.org/view_archive.php?archive=/5/items/l_covers_0012/l_covers_0012_72.zip&file=0012725444-L.jpg"
+    "note": ""
   },
   {
     "id": "3",
@@ -26,7 +24,6 @@
     "pages": 310,
     "status": "to-read",
     "rating": 0,
-    "note": "",
-    "cover": "https://covers.openlibrary.org/b/id/15223072-L.jpg"
+    "note": ""
   }
 ]

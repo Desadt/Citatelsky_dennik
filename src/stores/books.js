@@ -5,7 +5,7 @@ import initialBooks from '@/data/books.json'
 const STORAGE_KEY = 'citatelsky-dennik-knihy'
 
 function normalize(book) {
-  return { rating: 0, note: '', currentPage: 0, cover: '', ...book }
+  return { rating: 0, note: '', currentPage: 0, category: '', ...book }
 }
 
 function loadBooks() {
@@ -96,6 +96,22 @@ export const useBooksStore = defineStore('books', () => {
     books.value = books.value.filter((b) => b.id !== id)
   }
 
+  function updateDetails(id, { title, pages, category }) {
+  const book = getBookById(id)
+  if (!book) return
+
+  book.title = title.trim()
+  book.pages = Math.max(1, Number(pages) || 1)
+  book.category = category.trim()
+
+  if (book.status === 'finished') {
+    book.currentPage = book.pages
+  } else {
+    book.currentPage = Math.min(book.currentPage, book.pages)
+    if (book.currentPage === book.pages) book.status = 'finished'
+  }
+}
+
   return {
     books,
     filters,
@@ -110,6 +126,7 @@ export const useBooksStore = defineStore('books', () => {
     updateBook,
     setStatus,
     setCurrentPage,
-    removeBook
+    removeBook,
+    updateDetails
   }
 })
