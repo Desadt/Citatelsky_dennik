@@ -1,5 +1,5 @@
 <template>
-  <nav class="navbar navbar-expand-lg navbar-light bg-primary shadow-sm">
+  <nav class="navbar navbar-expand-lg navbar-dark shadow-sm">
     <div class="container">
       <RouterLink to="/" class="navbar-brand fw-bold">📚 Čitateľský denník</RouterLink>
       <button

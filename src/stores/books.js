@@ -5,7 +5,16 @@ import initialBooks from '@/data/books.json'
 const STORAGE_KEY = 'citatelsky-dennik-knihy'
 
 function normalize(book) {
-  return { rating: 0, note: '', currentPage: 0, category: '', ...book }
+  return {
+    rating: 0,
+    note: '',
+    currentPage: 0,
+    category: '',
+    ...book,
+    rating: Number(book.rating) || 0,
+    pages: Number(book.pages) || 0,
+    currentPage: Number(book.currentPage) || 0
+  }
 }
 
 function loadBooks() {
@@ -57,14 +66,14 @@ export const useBooksStore = defineStore('books', () => {
   )
 
   const stats = computed(() => {
-    const rated = books.value.filter((b) => b.rating > 0)
+    const rated = finishedBooks.value.filter((b) => b.rating > 0)
     const sum = rated.reduce((acc, b) => acc + b.rating, 0)
-    return {
-      total: books.value.length,
-      finished: finishedBooks.value.length,
-      pagesRead: pagesRead.value,
-      avgRating: rated.length ? (sum / rated.length).toFixed(1) : '–'
-    }
+      return {
+        total: books.value.length,
+        finished: finishedBooks.value.length,
+        pagesRead: pagesRead.value,
+        avgRating: rated.length ? (sum / rated.length).toFixed(1) : '-'
+      }
   })
 
   function addBook(data) {

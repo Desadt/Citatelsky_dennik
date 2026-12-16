@@ -1,17 +1,85 @@
 body {
-  background: #f7f5f0;
+  background-image: url('../../public/backround/library_backround.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  min-height: 100vh;
+  color: #f1f1f1;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: -1;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: #f1f1f1 !important;
+}
+
+p, label, li, td, th {
+  color: #f1f1f1 !important;
+}
+
+.text-muted {
+  color: #fafafa !important;
+}
+
+.navbar {
+  background-color: rgba(20, 24, 28, 0.85) !important;
+  backdrop-filter: blur(6px);
 }
 
 :root {
-  --bs-primary: #4a6fa5;
+  --bs-card-bg: rgba(20, 24, 28, 0.8);
+  --bs-card-color: #f1f1f1;
+  --bs-card-border-color: rgba(255, 255, 255, 0.15);
+  --bs-secondary-color: #c9d1d9;
+  --bs-secondary-color: #c9d1d9;
+  --bs-secondary-rgb: 201, 209, 217;
+  --bs-body-color: #f1f1f1;
+  --bs-heading-color: #f1f1f1;
 }
 
 .card {
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  background-color: rgba(20, 24, 28, 0.85) !important;
+  color: #f1f1f1 !important;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(4px);
+}
+
+.card,
+.card *:not(.badge):not(.btn) {
+  color: #f1f1f1;
+}
+
+.card .text-muted,
+.card .card-subtitle,
+.card p.text-muted,
+.card .progress-label,
+.card small {
+  color: #c9d1d9 !important;
+}
+
+.stat-card p.text-muted,
+.stat-card .text-muted {
+  color: #c9d1d9 !important;
+}
+
+.card-title a {
+  color: #8ab4ff;
 }
 
 .card:hover {
   transform: translateY(-3px);
+}
+
+.navbar {
+  background-color: rgba(20, 24, 28, 0.85) !important;
+  backdrop-filter: blur(6px);
 }
 
 .navbar .nav-link.router-link-active {
@@ -71,4 +139,84 @@ body {
   pointer-events: none;
   overflow: hidden;
   word-break: break-word;
+}
+
+.card .book-cover__title,
+.book-cover__title {
+  color: #2b2b2b !important;
+}
+
+.book-cover__title span {
+  color: #2b2b2b !important;
+}
+
+.table {
+  --bs-table-bg: rgba(20, 24, 28, 0.85);
+  --bs-table-striped-bg: rgba(255, 255, 255, 0.04);
+  --bs-table-hover-bg: rgba(255, 255, 255, 0.08);
+  --bs-table-color: #f1f1f1;
+  --bs-table-border-color: rgba(255, 255, 255, 0.1);
+  color: #f1f1f1;
+}
+
+.table.bg-white {
+  background-color: rgba(20, 24, 28, 0.85) !important;
+}
+
+.table thead th,
+.table thead.table-primary th {
+  background-color: rgba(138, 180, 255, 0.25) !important;
+  color: #f1f1f1 !important;
+  border-bottom-color: rgba(255, 255, 255, 0.2);
+}
+
+.table td,
+.table th {
+  color: #f1f1f1;
+}
+
+.table a {
+  color: #8ab4ff;
+}
+
+.table tbody,
+.table tbody tr,
+.table tbody td,
+.table-striped > tbody > tr:nth-of-type(odd) > * {
+  background-color: rgba(20, 24, 28, 0.85) !important;
+  --bs-table-accent-bg: transparent;
+  color: #f1f1f1;
+}
+
+.table-hover > tbody > tr:hover > * {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+.form-control,
+.form-select,
+textarea,
+input[type="number"],
+input[type="text"],
+input[type="search"] {
+  background-color: rgba(20, 24, 28, 0.9) !important;
+  color: #f1f1f1 !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+}
+
+.form-control::placeholder {
+  color: #8b949e !important;
+  opacity: 1;
+}
+
+.form-control:focus,
+.form-select:focus {
+  background-color: rgba(20, 24, 28, 1) !important;
+  color: #f1f1f1 !important;
+  border-color: #8ab4ff !important;
+  box-shadow: 0 0 0 0.2rem rgba(138, 180, 255, 0.25) !important;
+}
+
+.form-select option {
+  background-color: #1b1f24;
+  color: #f1f1f1;
 }

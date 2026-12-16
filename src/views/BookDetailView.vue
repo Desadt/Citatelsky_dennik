@@ -59,7 +59,7 @@ function saveDetails() {
     detailsError.value = 'Počet strán musí byť aspoň 1.'
     return
   }
-  if (form.title.trim().length > 60) {
+  if (detailsForm.title.trim().length > 60) {
     error.value = 'Názov môže mať najviac 60 znakov.'
     return
   }
