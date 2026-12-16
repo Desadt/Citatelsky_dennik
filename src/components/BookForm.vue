@@ -23,6 +23,10 @@ function submit() {
     error.value = 'Počet strán musí byť aspoň 1.'
     return
   }
+  if (form.title.trim().length > 60) {
+    error.value = 'Názov môže mať najviac 60 znakov.'
+    return
+  }
   error.value = ''
   emit('save', {
   ...form,
@@ -36,7 +40,7 @@ function submit() {
   <form class="card card-body shadow-sm" @submit.prevent="submit">
     <div class="mb-3">
       <label class="form-label">Názov</label>
-      <input v-model="form.title" type="text" class="form-control" />
+      <input v-model="form.title" type="text" class="form-control" maxlength="56"/>
     </div>
     <div class="mb-3">
       <label class="form-label">Autor</label>

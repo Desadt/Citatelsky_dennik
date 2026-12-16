@@ -20,6 +20,7 @@ body {
 }
 
 .book-cover {
+  position: relative;
   width: 100%;
   max-width: 140px;
   margin: 0 auto;
@@ -49,5 +50,25 @@ body {
 }
 
 .book-cover--detail {
-  max-width: 180px;
+  width: 180px;
+  flex-shrink: 0;
+}
+
+.book-cover__title {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 0.5rem 0.5rem 16%;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+  line-height: 1.2;
+  color: #2b2b2b;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.7);
+  background: none;
+  pointer-events: none;
+  overflow: hidden;
+  word-break: break-word;
 }

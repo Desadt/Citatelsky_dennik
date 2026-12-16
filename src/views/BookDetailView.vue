@@ -59,6 +59,10 @@ function saveDetails() {
     detailsError.value = 'Počet strán musí byť aspoň 1.'
     return
   }
+  if (form.title.trim().length > 60) {
+    error.value = 'Názov môže mať najviac 60 znakov.'
+    return
+  }
   store.updateDetails(props.id, { ...detailsForm })
   isEditingDetails.value = false
 }
@@ -89,7 +93,7 @@ function cancelEditDetails() {
     <form v-else class="mb-3" @submit.prevent="saveDetails">
       <div class="mb-2">
         <label class="form-label">Názov</label>
-          <input v-model="detailsForm.title" type="text" class="form-control" />
+          <input v-model="detailsForm.title" type="text" class="form-control" maxlength="56"/>
       </div>
        <div class="mb-2">
         <label class="form-label">Počet strán</label>

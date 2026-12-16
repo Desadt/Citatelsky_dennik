@@ -14,3 +14,5 @@ export const CATEGORIES = [
   'Poézia',
   'Iné'
 ]
+
+export const DEFAULT_COVER = `${import.meta.env.BASE_URL}covers/default.jpg`
